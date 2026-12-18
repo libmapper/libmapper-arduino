@@ -24,6 +24,12 @@
 #include <sys/socket.h>
 
 #include "esp_netif.h"
+#include "esp_idf_version.h"
+
+// esp_netif_next() is deprecated since ESP-IDF 5.2 and removed in 6.0
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 1, 3)
+#define esp_netif_next esp_netif_next_unsafe
+#endif
 
 int getifaddrs(struct ifaddrs **ifap) {
   // Get first network interface
